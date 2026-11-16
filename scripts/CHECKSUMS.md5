@@ -1,0 +1,11 @@
+ff04de449948e9931c301ff809662331  dnn-based_indoor_localization/data/ujiindoorloc/trainingdata.csv
+e6c0fc68156814beb98c4363b062be6f  dnn-based_indoor_localization/data/ujiindoorloc/validationdata.csv
+a1dd583751738afa7250776007bba42c  dnn-based_indoor_localization/data/tut/Training_rss_21Aug17.csv
+4ba6d0970b2820b99959f85029d81109  dnn-based_indoor_localization/data/tut/Training_coordinates_21Aug17.csv
+704602703279e5e1a63b22ee366a7953  dnn-based_indoor_localization/data/tut/Test_rss_21Aug17.csv
+b9c270d6be6bbde9b4da87b7c69f47d6  dnn-based_indoor_localization/data/tut/Test_coordinates_21Aug17.csv
+2638bf4fb7bfca26fd6a0952c4a755be  SODIndoorLoc/HCXY/Training_HCXY_AP_30.csv
+fa2584e938941d7240f469bc7c579372  SODIndoorLoc/HCXY/Testing_HCXY_AP.csv
+413595c9dec25fc97873ca76dd203c4d  SODIndoorLoc/SYL/Training_SYL_AP_30.csv
+93a19680f1ffeb9ad19585b2452428ef  SODIndoorLoc/SYL/Testing_SYL_AP.csv
+60e10563ada2a623f82194ed195135bc  uci_mirror/wifi_localization.txt
