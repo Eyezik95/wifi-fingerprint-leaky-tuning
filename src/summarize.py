@@ -1,7 +1,6 @@
 """Builds the manuscript tables from results/positioning.
 usage: python summarize.py DATA_ROOT RESULTS_DIR OUT_JSON
-Summaries for the revised manuscript. UJIIndoorLoc RF/XGB/LGBM numbers come from the original run
-(same protocol; their per-point predictions were not retained), all else from res/*.json and .npy files."""
+All numbers are read from the per-model JSON and .npy files in RESULTS_DIR."""
 import json, sys, numpy as np, pandas as pd
 from scipy.stats import wilcoxon
 
@@ -10,12 +9,6 @@ DATA, R, OUT = sys.argv[1:4]  # data root, results/positioning dir, output summa
 HERE = os.path.dirname(os.path.abspath(__file__))
 M = ["KNN", "RF", "XGB", "LGBM", "MLP"]
 D = ["UJI", "TUT", "HCXY", "SYL"]
-OLD_UJI = {  # original run (manuscript Tables 4-5)
-    "RF": dict(default=13.21, row=(3.71, 10.92), grouped=(8.72, 10.49, 0.03, 7.58, 22.10)),
-    "LGBM": dict(default=16.71, row=(4.49, 12.33), grouped=(8.92, 11.65, 0.10, 8.55, 24.40)),
-    "XGB": dict(default=19.80, row=(5.59, 15.79), grouped=(10.94, 17.15, 0.31, 11.70, 36.63)),
-}
-OLD_W = {"RF": 1.9e-14, "LGBM": 2.5e-25, "XGB": 1.4e-58}
 
 
 def ytest(ds):
@@ -29,12 +22,6 @@ def ytest(ds):
 rows = []
 for ds in D:
     for m in M:
-        if ds == "UJI" and m in OLD_UJI:
-            o = OLD_UJI[m]
-            rows.append(dict(ds=ds, model=m, default=o["default"], row_int=o["row"][0], row_test=o["row"][1],
-                             grp_int=o["grouped"][0], grp_test=o["grouped"][1], grp_sd=o["grouped"][2],
-                             grp_median=o["grouped"][3], grp_p90=o["grouped"][4]))
-            continue
         try:
             r = json.load(open(f"{R}/{ds}_{m}.json"))
         except FileNotFoundError:
@@ -78,7 +65,5 @@ for ds in D:
         for m, e in errs.items():
             if m != best:
                 W[ds][m] = dict(p=float(wilcoxon(errs[best], e).pvalue), best_lower_share=float(np.mean(errs[best] < e)))
-    if ds == "UJI":
-        W[ds].update({k: dict(p=v, best_lower_share=None, source="original run") for k, v in OLD_W.items()})
     print(ds, W[ds])
 json.dump(dict(table=rows, selection=sel, wilcoxon=W), open(OUT, "w"), indent=1, default=float)

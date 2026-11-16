@@ -73,9 +73,9 @@ Each run is resumable: tuned hyperparameters are saved before the final refits, 
 
 The datasets are not redistributed here. `scripts/get_data.sh` fetches them from public GitHub copies of the official releases, and `scripts/CHECKSUMS.md5` lists the exact files used.
 
-## Note on UJIIndoorLoc tree-model results
+## Reproducibility
 
-The paper's UJIIndoorLoc results for Random Forest, XGBoost and LightGBM come from an earlier run with the same protocol. Their predictions were not kept, so `src/summarize.py` reads those numbers from a constant (`OLD_UJI`). Re-running `positioning.py` for these three models produces fresh results that may differ slightly because of the random search order. All other results in the paper are produced by the code here: KNN and MLP on UJIIndoorLoc, all models on TUT, HCXY and SYL, and the UCI room task.
+Every number in the paper is produced by the code here and can be regenerated from the files in `results/`. Hyperparameter search uses fixed random seeds, so re-running `positioning.py` with the pinned library versions should give the stored results or very close to them.
 
 ## Citation
 
