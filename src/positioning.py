@@ -1,7 +1,7 @@
 """Positioning experiments: default vs row-level-tuned vs location-grouped-tuned.
 
 usage: python positioning.py DATA_ROOT OUT_DIR DATASET MODEL
-DATASET in {UJI, TUT, HCXY, SYL}; MODEL in {KNN, RF, XGB, LGBM, MLP}
+DATASET in {UJI, TUT, HCXY, SYL}; MODEL in {KNN, RF, XGB, LGBM, MLP, CNNLOC}
 Writes OUT_DIR/DATASET_MODEL.json and per-seed test predictions (.npy).
 Protocol (same as the manuscript): undetected AP (+100) -> -105 dBm; drop APs never heard in training;
 one regressor per coordinate for trees/KNN (MLP predicts both); internal split = 20% hold-out of the training
@@ -72,10 +72,13 @@ def make(name, p, seed):
                                           transformer=StandardScaler())
 
 
-DEFAULTS = {"KNN": {}, "RF": {}, "XGB": {}, "LGBM": {}, "MLP": {"max_iter": 300}}
+DEFAULTS = {"KNN": {}, "RF": {}, "XGB": {}, "LGBM": {}, "MLP": {"max_iter": 300}, "CNNLOC": {}}
+DEEP = ("CNNLOC",)
 
 
 def grid(name):
+    if name in DEEP:  # published CNNLoc configuration; training length chosen by early stopping
+        return [dict()]
     rng = np.random.default_rng({"KNN": 0, "RF": 1, "XGB": 2, "LGBM": 3, "MLP": 4}[name])
     if name == "KNN":
         return [dict(n_neighbors=k, weights=w, metric=m) for k in [1, 3, 5, 7, 9, 11, 15, 20, 30]
@@ -101,6 +104,10 @@ def fit(name, p, X, y, seed, Xv=None, yv=None):
     """Returns predictor function and boosting iterations used (if early stopping)."""
     if name == "MLP":
         m = make(name, p, seed); m.fit(X, y); return (lambda Z: m.predict(Z)), None
+    if name in DEEP:
+        from deep import fit_deep
+        q = {k: v for k, v in p.items()}
+        return fit_deep(q, X, y, seed, Xv, yv)
     ms, its = [], []
     for j in range(2):
         q = dict(p)
@@ -142,7 +149,7 @@ def main():
             scores.append((float(err(ytr[b], f(Xtr[b])).mean()), p, it))
         scores.sort(key=lambda s: s[0])
         best_e, best_p, best_it = scores[0]
-        if best_it: best_p = {**best_p, "n_estimators": best_it}
+        if best_it: best_p = {**best_p, ("steps" if MODEL in DEEP else "n_estimators"): best_it}
         res[f"{sname}_tuned"] = dict(params={k: (list(v) if isinstance(v, tuple) else v) for k, v in best_p.items()},
                                      internal=best_e, tune_seconds=time.time() - t0)
         print(DS, MODEL, sname, "internal", round(best_e, 3), best_p, flush=True)
@@ -153,7 +160,7 @@ def main():
         if "test" in res.get(cname, {}): continue
         p = {k: (tuple(v) if isinstance(v, list) else v) for k, v in p.items()}
         runs, preds = [], []
-        for s in (SEEDS if stoch else [0]):
+        for s in ((SEEDS[:3] if MODEL in DEEP else SEEDS) if stoch else [0]):
             t0 = time.time(); f, _ = fit(MODEL, p, Xtr, ytr, s); ft = time.time() - t0
             yh = f(Xte); preds.append(yh); runs.append({**summary(err(yte, yh)), "fit_seconds": ft})
         P = np.mean(preds, axis=0); np.save(f"{OUT}/{DS}_{MODEL}_{cname}.npy", P)

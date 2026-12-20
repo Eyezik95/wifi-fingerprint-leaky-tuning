@@ -1,0 +1,46 @@
+{
+ "UJI": {
+  "m_med": 20.0,
+  "n_locations": 933,
+  "pi_theory": 0.9999488396671095,
+  "pi_row": 1.0,
+  "nn_same_row": 0.7773319959879639,
+  "nn1_err_row": 2.1244672623866467,
+  "pi_grp": 0.0,
+  "nn_same_grp": 0.0,
+  "nn1_err_grp": 10.705765173831114
+ },
+ "HCXY": {
+  "m_med": 30.0,
+  "n_locations": 379,
+  "pi_theory": 1.0,
+  "pi_row": 1.0,
+  "nn_same_row": 0.9854881266490765,
+  "nn1_err_row": 0.04779673659327361,
+  "pi_grp": 0.0,
+  "nn_same_grp": 0.0,
+  "nn1_err_grp": 3.4516547247677587
+ },
+ "SYL": {
+  "m_med": 30.0,
+  "n_locations": 296,
+  "pi_theory": 1.0,
+  "pi_row": 1.0,
+  "nn_same_row": 0.839527027027027,
+  "nn1_err_row": 0.2813498959813332,
+  "pi_grp": 0.0,
+  "nn_same_grp": 0.0,
+  "nn1_err_grp": 3.7841375445329586
+ },
+ "TUT": {
+  "m_med": 1.0,
+  "n_locations": 694,
+  "pi_theory": 0.0,
+  "pi_row": 0.0,
+  "nn_same_row": 0.0,
+  "nn1_err_row": 10.848360433431724,
+  "pi_grp": 0.0,
+  "nn_same_grp": 0.0,
+  "nn1_err_grp": 10.798612659668217
+ }
+}

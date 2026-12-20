@@ -1,8 +1,8 @@
 # Leaky tuning in Wi-Fi fingerprint indoor localization
 
-Code and results for the paper *Leaky Tuning Distorts Model Selection in Wi-Fi Fingerprint Indoor Localization: A Location-Grouped Comparison of KNN, Tree Ensembles and Neural Networks* (under review).
+Code and results for the paper *Location-Grouped Validation for Wi-Fi Fingerprint Positioning: How Repeated Scans Leak into Model Selection for Classical and Deep Models* (under review).
 
-Most Wi-Fi radio maps contain many repeated scans at each reference point. When hyperparameters are tuned on a random row-level split, near-identical scans of the same location fall on both sides of the split. Internal error estimates then become far too optimistic, and the wrong model can be selected. This repository compares row-level and location-grouped tuning for five model families on four public positioning benchmarks.
+Most Wi-Fi radio maps contain many repeated scans at each reference point. When hyperparameters are tuned on a random row-level split, near-identical scans of the same location fall on both sides of the split. Internal error estimates then become far too optimistic, and the wrong model can be selected. This repository compares row-level and location-grouped tuning for six model families, including the CNNLoc deep model, on four public positioning benchmarks, and provides a training-free leakage diagnostic.
 
 ![Internal estimate versus test error](figures/fig_leakage_four_datasets.png)
 
@@ -26,6 +26,18 @@ Mean test error (m) after location-grouped tuning (best in bold):
 | XGBoost | 17.15 | 2.86 | 3.87 | 9.20 |
 | LightGBM | 11.65 | 2.89 | 3.93 | 8.57 |
 | MLP | 15.00 | 7.15 | 4.25 | 10.07 |
+| CNNLoc (re-implementation) | 24.83 | 8.58 | 6.52 | 12.41 |
+
+## Leakage diagnostic
+
+For a 20% internal hold-out, `src/leak_analysis.py` measures how often a held-out fingerprint shares its location with the training part, and the ratio R of 1-NN errors under location-grouped and row-level splits (R ≈ 1: no leakage; R ≫ 1: row-level estimates will be optimistic).
+
+| Dataset | Held-out rows whose location is in training (row split) | Nearest training fingerprint from same location | R |
+| --- | --- | --- | --- |
+| UJIIndoorLoc | 100% | 77.7% | 5.0 |
+| SODIndoorLoc-HCXY | 100% | 98.6% | 72 |
+| SODIndoorLoc-SYL | 100% | 84.0% | 13.5 |
+| TUT 2017 | 0% | 0% | 1.0 |
 
 ## Repository layout
 
@@ -35,6 +47,9 @@ Mean test error (m) after location-grouped tuning (best in bold):
 | `src/uci.py` | UCI room classification with nested cross-validation |
 | `src/summarize.py` | Builds the manuscript tables, the model-selection analysis and Wilcoxon tests |
 | `src/fig_leakage.py` | Draws the four-panel leakage figure |
+| `src/fig_cdf.py` | Draws the error-distribution figure |
+| `src/deep.py` | CNNLoc re-implementation (PyTorch) with early-stopped training length |
+| `src/leak_analysis.py` | Leakage statistics and the 1-NN leakage ratio R |
 | `scripts/get_data.sh` | Downloads the datasets and verifies their checksums |
 | `scripts/run_all.sh` | Runs everything end to end |
 | `results/positioning/` | Per-dataset, per-model results (JSON) and seed-averaged test predictions (`.npy`) |
@@ -60,7 +75,7 @@ Each run is resumable: tuned hyperparameters are saved before the final refits, 
 
 - **Preprocessing:** undetected access points (coded +100) are set to −105 dBm. Access points never heard in the training data are removed.
 - **Tuning:** 20% of the training partition is held out, either as random rows or as whole reference locations (rounded coordinates plus floor). Search spaces are in `src/positioning.py`. XGBoost and LightGBM use early stopping on the held-out part.
-- **Evaluation:** the final model is refit on the full training partition and scored once on the official test partition. Random Forest, XGBoost, LightGBM and the MLP are run with seeds 0–4.
+- **Evaluation:** the final model is refit on the full training partition and scored once on the official test partition. Random Forest, XGBoost, LightGBM and the MLP are run with seeds 0–4, CNNLoc with seeds 0–2. CNNLoc keeps the published architecture and optimiser (with a linear output unit) and its training length is chosen by early stopping on the internal hold-out.
 
 ## Datasets
 

@@ -7,7 +7,7 @@ from scipy.stats import wilcoxon
 import os
 DATA, R, OUT = sys.argv[1:4]  # data root, results/positioning dir, output summary.json
 HERE = os.path.dirname(os.path.abspath(__file__))
-M = ["KNN", "RF", "XGB", "LGBM", "MLP"]
+M = ["KNN", "RF", "XGB", "LGBM", "MLP", "CNNLOC"]
 D = ["UJI", "TUT", "HCXY", "SYL"]
 
 
