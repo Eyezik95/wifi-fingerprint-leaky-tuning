@@ -39,6 +39,8 @@ For a 20% internal hold-out, `src/leak_analysis.py` measures how often a held-ou
 | SODIndoorLoc-SYL | 100% | 84.0% | 13.5 |
 | TUT 2017 | 0% | 0% | 1.0 |
 
+`src/leak_survey.py` extends this to ten radio maps (adding SODIndoorLoc all-AP, averaged and CETC331 sheets and UTSIndoorLoc). R ranks them almost exactly by how optimistic row-level validation is (Spearman ρ = 0.985); every map with one fingerprint per location gives R = 1.0.
+
 ## Repository layout
 
 | Path | Contents |
@@ -50,6 +52,7 @@ For a 20% internal hold-out, `src/leak_analysis.py` measures how often a held-ou
 | `src/fig_cdf.py` | Draws the error-distribution figure |
 | `src/deep.py` | CNNLoc re-implementation (PyTorch) with early-stopped training length |
 | `src/leak_analysis.py` | Leakage statistics and the 1-NN leakage ratio R |
+| `src/leak_survey.py` | Training-free survey of R and 1-NN optimism on ten radio maps |
 | `scripts/get_data.sh` | Downloads the datasets and verifies their checksums |
 | `scripts/run_all.sh` | Runs everything end to end |
 | `results/positioning/` | Per-dataset, per-model results (JSON) and seed-averaged test predictions (`.npy`) |
@@ -85,6 +88,7 @@ Each run is resumable: tuned hyperparameters are saved before the final refits, 
 | TUT 2017 | Lohan et al., *Data* 2(4):32, 2017, https://doi.org/10.3390/data2040032 |
 | SODIndoorLoc (HCXY, SYL) | Bi et al., *Satellite Navigation* 3:25, 2022, https://doi.org/10.1186/s43020-022-00086-y |
 | UCI Wireless Indoor Localization | https://doi.org/10.24432/C51880 |
+| UTSIndoorLoc | Song et al., *IEEE Access* 7:110698, 2019, https://doi.org/10.1109/ACCESS.2019.2933921 (files from github.com/XudongSong/CNNLoc-Access) |
 
 The datasets are not redistributed here. `scripts/get_data.sh` fetches them from public GitHub copies of the official releases, and `scripts/CHECKSUMS.md5` lists the exact files used.
 

@@ -9,3 +9,13 @@ fa2584e938941d7240f469bc7c579372  SODIndoorLoc/HCXY/Testing_HCXY_AP.csv
 413595c9dec25fc97873ca76dd203c4d  SODIndoorLoc/SYL/Training_SYL_AP_30.csv
 93a19680f1ffeb9ad19585b2452428ef  SODIndoorLoc/SYL/Testing_SYL_AP.csv
 60e10563ada2a623f82194ed195135bc  uci_mirror/wifi_localization.txt
+0c203350f0e6f15d4c2f6e10237036d7  uts/UTS_training.csv
+7c314f44741666dd9c7d47688b52d779  uts/UTS_test.csv
+ba612cc4a94d39687ff4a6bb38137f9a  SODIndoorLoc/CETC331/Testing_CETC331.csv
+71565bc581af16bae596237e2bae20b4  SODIndoorLoc/CETC331/Training_CETC331.csv
+058976188cab1e6bb6a207838fc9209e  SODIndoorLoc/HCXY/Training_HCXY_All_30.csv
+51bfe9f6bf9af6839ff794261481fae2  SODIndoorLoc/HCXY/Testing_HCXY_All.csv
+8ce54d2a20ae306bc7cd22eab5a2df3d  SODIndoorLoc/HCXY/Training_HCXY_AP_Avg.csv
+8538806d4fd08797b0aa1c16ca0480db  SODIndoorLoc/SYL/Training_SYL_All_30.csv
+404459ceb585969345fe0b97d7f53619  SODIndoorLoc/SYL/Testing_SYL_All.csv
+f1638b0f20c050b0510ee96df8615e08  SODIndoorLoc/SYL/Training_SYL_AP_Avg.csv

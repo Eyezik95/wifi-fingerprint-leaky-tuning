@@ -13,3 +13,4 @@ python src/summarize.py "$DATA" results/positioning results/summary.json
 python src/fig_leakage.py results/summary.json figures/fig_leakage_four_datasets.png
 python src/fig_cdf.py "$DATA" results/positioning figures/fig_error_cdf.png
 python src/leak_analysis.py "$DATA" results/leak_analysis.json
+python src/leak_survey.py "$DATA" results/leak_survey.json
